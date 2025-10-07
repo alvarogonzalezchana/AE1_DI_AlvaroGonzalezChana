@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agencia de Viajes 2025</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header container" role="banner">
+    <div class="brand">
+      <div class="logo">AV</div>
+      <div>
+        <div class="title">Agencia de Viajes 2025</div>
+        <div class="subtitle">Punto de Información</div>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="navigation">
+      <button class="nav-btn active" data-target="home">Inicio</button>
+      <button class="nav-btn" data-target="destinos">Destinos</button>
+      <button class="nav-btn" data-target="ofertas">Ofertas</button>
+      <button class="nav-btn" data-target="reservas">Reservas</button>
+    </nav>
+  </header>
+
+  <main class="container" id="app">
+    <!-- HOME -->
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="left">
+          <h2>Bienvenido a Agencia de Viajes 2025</h2>
+          <p>Explora destinos, descubre ofertas y simula una reserva desde este prototipo.</p>
+          <div class="cta">
+            <button class="btn primary" data-target="destinos">Ver Destinos</button>
+            <button class="btn ghost" data-target="ofertas">Ver Ofertas</button>
+          </div>
+        </div>
+        <div class="right">
+          <div class="promo">
+            <div>
+              <div class="promo-title">¡Verano 2025!</div>
+              <div class="promo-sub">Promociones destacadas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Resumen rápido</h3>
+        <p class="note">Usa el menú superior para navegar.</p>
+      </div>
+    </section>
+
+    <section id="destinos" class="view" hidden>
+      <div class="panel">
+        <h3>Destinos</h3>
+        <p class="note">Listado de destinos ofrecidos por la agencia.</p>
+        <div class="grid" id="dest-list"></div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="view" hidden>
+      <div class="panel">
+        <h3>Ofertas</h3>
+        <p class="note">Promociones vigentes y viajes destacados.</p>
+
+        <div class="offers-section">
+          <div class="offers-list" id="offers-list"></div>
+          <aside class="promo-box">
+            <strong>Promos rápidas</strong>
+            <ul>
+              <li>2x1 en viajes a Ginebra</li>
+              <li>10% descuento en cruceros seleccionados</li>
+              <li>Pago en 3 plazos sin intereses</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas" class="view" hidden>
+      <div class="panel">
+        <h3>Reservas</h3>
+        <p class="note">Formulario de reserva simulado.</p>
+
+        <form id="reservaForm" class="reserva-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="col">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" type="text" placeholder="Ej. Laura García" required />
+            </div>
+            <div class="col">
+              <label for="destinoSelect">Destino</label>
+              <select id="destinoSelect" required>
+                <option value="">Selecciona un destino</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col">
+              <label for="fecha">Fecha de salida</label>
+              <input id="fecha" type="date" required />
+            </div>
+            <div class="col">
+              <label for="personas">Personas</label>
+              <input id="personas" type="text" placeholder="Ej. 2 adultos" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="confirmBtn" class="btn primary">Confirmar reserva</button>
+            <div class="note">Esto simula la acción.</div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    "Agencia de Viajes 2025"
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <template id="tpl-dest-card">
+    <article class="dest-card">
+      <div class="dest-image"></div>
+      <div class="dest-body">
+        <div class="dest-title">Título destino</div>
+        <div class="dest-sub">Descripción breve</div>
+        <div class="dest-meta">
+          <div class="pill price">Desde €XXX</div>
+          <button class="btn ghost ver-btn">Ver</button>
+        </div>
+      </div>
+    </article>
+  </template>
+  
+  <script src="destinos.js"></script>
+  <script src="ofertas.js"></script>
+  <script src="reservas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
